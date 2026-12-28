@@ -84,3 +84,13 @@ tests/            # 단위·통합·E2E 테스트
 | `/check` | lint, 타입 검사, 테스트, 빌드, E2E 검증 |
 | `/new-feature <설명>` | 레이어 구조에 맞춰 계획, 테스트, 구현 |
 | `/commit [push]` | 검증 후 커밋 (`push`를 붙이면 원격 반영) |
+
+## Claude Code 서브에이전트
+
+`.claude/agents/`에 정의되어 있습니다.
+
+| 이름 | 설명 |
+|---|---|
+| `researcher` | 최신 버전, 호환성, 대안 조사 |
+| `layer-reviewer` | 아키텍처 규칙 점검 (읽기 전용) |
+| `test-writer` | Service, API 테스트 작성 |
