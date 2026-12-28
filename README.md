@@ -94,3 +94,15 @@ tests/            # 단위·통합·E2E 테스트
 | `researcher` | 최신 버전, 호환성, 대안 조사 |
 | `layer-reviewer` | 아키텍처 규칙 점검 (읽기 전용) |
 | `test-writer` | Service, API 테스트 작성 |
+
+## Claude Code 훅
+
+`.claude/settings.json`에 등록되어 있고 `jq`가 필요합니다 (`winget install jqlang.jq`, macOS는 `brew install jq`).
+
+| 훅 | 동작 |
+|---|---|
+| `guard.sh` | `.env*` 파일 수정 차단, 강제 push 전 확인 |
+| `lint.sh` | 수정한 파일 ESLint 검사 |
+| `verify.sh` | 응답 종료 전, 코드 변경이 있으면 타입 검사와 테스트 |
+
+`jq`가 없으면 안내 메시지만 나오고 **보호 기능은 동작하지 않습니다.**
