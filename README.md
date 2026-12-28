@@ -106,3 +106,16 @@ tests/            # 단위·통합·E2E 테스트
 | `verify.sh` | 응답 종료 전, 코드 변경이 있으면 타입 검사와 테스트 |
 
 `jq`가 없으면 안내 메시지만 나오고 **보호 기능은 동작하지 않습니다.**
+
+## MCP 서버
+
+`.mcp.json`에 등록되어 있습니다. 처음 실행할 때 Claude Code에서 승인합니다.
+
+| 이름 | 용도 |
+|---|---|
+| `next-devtools` | 실행 중인 개발 서버의 오류, 라우트, 로그 조회 (`npm run dev` 필요) |
+| `playwright` | 브라우저 조작과 화면 확인 |
+| `shadcn` | 컴포넌트 검색과 설치 |
+| `sequential-thinking` | 복잡한 문제의 단계별 분석 |
+
+`cmd /c`는 Windows용입니다. macOS, Linux에서는 `command`를 `npx`로 바꾸고 `args`의 `/c`, `npx`를 빼세요.
