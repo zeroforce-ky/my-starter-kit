@@ -74,3 +74,13 @@ tests/            # 단위·통합·E2E 테스트
 ## 새 기능 추가 순서
 
 `db/schema.ts` → `db:generate` → Repository → DTO → Service → Route Handler → 화면
+
+## Claude Code 커맨드
+
+`.claude/skills/`에 정의되어 있습니다.
+
+| 커맨드 | 설명 |
+|---|---|
+| `/check` | lint, 타입 검사, 테스트, 빌드, E2E 검증 |
+| `/new-feature <설명>` | 레이어 구조에 맞춰 계획, 테스트, 구현 |
+| `/commit [push]` | 검증 후 커밋 (`push`를 붙이면 원격 반영) |
