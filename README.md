@@ -1,0 +1,76 @@
+# Next.js + shadcn/ui Starter Kit
+
+Next.js 16 · React 19 · Tailwind CSS 4 · shadcn/ui(Base UI) · Drizzle ORM · Zod 4 · Vitest · Playwright
+
+## 시작하기
+
+```bash
+npm install
+npm run dev
+```
+
+http://localhost:3000 에서 확인합니다. DB 설치는 필요 없습니다.
+`DATABASE_URL`이 없으면 내장 PostgreSQL(PGlite)을 `.data/pglite`에 만들고 자동으로 마이그레이션합니다.
+
+## 외부 PostgreSQL 사용
+
+`.env.example`을 `.env.local`로 복사해 `DATABASE_URL`을 채운 뒤 실행합니다.
+
+```bash
+npm run db:migrate
+```
+
+PGlite는 한 프로세스에서만 쓸 수 있고 서버 디스크에 저장되므로, 배포할 때는 외부 PostgreSQL을 사용하세요.
+
+## 명령어
+
+| 명령 | 설명 |
+|---|---|
+| `npm run lint` | ESLint |
+| `npm run typecheck` | 타입 검사 |
+| `npm test` | Service, API 테스트 |
+| `npm run build` | 프로덕션 빌드 |
+| `npm run test:e2e` | 브라우저 테스트 (`build` 후 실행) |
+| `npm run db:generate` | 스키마 변경 후 마이그레이션 생성 |
+
+E2E 테스트를 처음 실행하기 전에 `npx playwright install chromium`을 한 번 실행합니다.
+
+## 구조
+
+```
+src/
+  app/            # 페이지, Route Handler (Controller)
+  components/     # layout, tasks, ui(shadcn)
+  server/
+    services/     # 비즈니스 로직, 트랜잭션
+    repositories/ # DB 접근
+    dto/          # Zod 스키마와 타입
+    db/           # 스키마, 연결
+    http/         # 공통 응답, 에러 처리
+    container.ts  # 의존성 조립
+drizzle/          # 마이그레이션
+tests/            # 단위·통합·E2E 테스트
+```
+
+## API
+
+| 메서드 | 경로 | 본문 |
+|---|---|---|
+| GET | `/api/tasks` | |
+| POST | `/api/tasks` | `{ "title": "..." }` |
+| PATCH | `/api/tasks/:id` | `{ "title"?: "...", "done"?: true }` |
+| DELETE | `/api/tasks/:id` | |
+
+```json
+{ "success": true, "data": {} }
+{ "success": false, "error": { "code": "VALIDATION_ERROR", "message": "..." } }
+```
+
+## 주의
+
+- 로그인과 권한 검사가 없습니다. 공개 배포 전에 추가하세요.
+- TypeScript는 6.0, ESLint는 9를 사용합니다. `eslint-config-next` 16.5가 상위 버전을 아직 지원하지 않습니다.
+
+## 새 기능 추가 순서
+
+`db/schema.ts` → `db:generate` → Repository → DTO → Service → Route Handler → 화면
